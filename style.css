@@ -7084,3 +7084,26 @@ img.clickable-spec:hover {
 
 
 
+
+
+/* ==========================================================================
+   CORE WEB VITALS & ZERO CLS PERFORMANCE OPTIMIZATIONS
+   ========================================================================== */
+#testimonials,
+#business-hub,
+footer {
+  content-visibility: auto;
+  contain-intrinsic-size: 1px 500px;
+}
+
+/* Hard safeguard against Cumulative Layout Shift (CLS) */
+img[width][height] {
+  aspect-ratio: attr(width) / attr(height);
+}
+
+.hero-photo-wrapper picture,
+.why-photo picture {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
