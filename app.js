@@ -386,7 +386,12 @@ document.addEventListener('DOMContentLoaded', () => {
       'faq_a5': 'We maintain moisture below 12% and package in high-barrier food-grade poly liners and sealed corrugated master cartons with moisture absorption strips to prevent humidity absorption.',
       'faq_subtitle': 'Find answers to the most common questions about our products, ordering process, delivery, and business certifications.',
       'faq_q6': 'Do you support international exports?',
-      'faq_a6': 'Yes, we handle complete documentation, phytosanitary certifications, Spices Board export clearance, and port logistics for shipments to the Middle East, Southeast Asia, Europe, and the Americas.'
+      'faq_a6': 'Yes, we handle complete documentation, phytosanitary certifications, Spices Board export clearance, and port logistics for shipments to the Middle East, Southeast Asia, Europe, and the Americas.',
+      'faq_title': 'Frequently Asked Questions',
+      'trust_badge_1': 'Spices Board Licensed Sourcing',
+      'trust_badge_2': '100% Bodinayakanur & Idukki Auctions',
+      'trust_badge_3': 'Lab Moisture ≤ 10.5% • High Cineole',
+      'trust_badge_4': '24h Express Air Dispatch'
     },
     'hi': {
       'stat_years': 'वर्षों की विरासत',
@@ -742,7 +747,12 @@ document.addEventListener('DOMContentLoaded', () => {
       'faq_a5': 'हम 12% से कम नमी बनाए रखते हैं और नमी अवशोषण रोकने के लिए हाई-बैरियर फूड-ग्रेड पॉली लाइनर्स और सीलबंद नालीदार मास्टर कार्टन में पैक करते हैं।',
       'faq_subtitle': 'हमारे उत्पादों, ऑर्डरिंग प्रक्रिया, डिलीवरी और व्यावसायिक प्रमाणपत्रों के बारे में अक्सर पूछे जाने वाले प्रश्नों के उत्तर प्राप्त करें।',
       'faq_q6': 'क्या आप अंतरराष्ट्रीय निर्यात का समर्थन करते हैं?',
-      'faq_a6': 'हाँ, हम मध्य पूर्व, दक्षिण पूर्व एशिया, यूरोप और अमेरिका में शिपमेंट के लिए पूर्ण दस्तावेज़ीकरण, फाइटोसैनिटरी प्रमाणपत्र, स्पाइसेस बोर्ड निर्यात क्लीयरेंस और पोर्ट लॉजिस्टिक्स संभालते हैं।'
+      'faq_a6': 'हाँ, हम मध्य पूर्व, दक्षिण पूर्व एशिया, यूरोप और अमेरिका में शिपमेंट के लिए पूर्ण दस्तावेज़ीकरण, फाइटोसैनिटरी प्रमाणपत्र, स्पाइसेस बोर्ड निर्यात क्लीयरेंस और पोर्ट लॉजिस्टिक्स संभालते हैं।',
+      'faq_title': 'अक्सर पूछे जाने वाले प्रश्न (FAQ)',
+      'trust_badge_1': 'स्पाइसेस बोर्ड लाइसेंस प्राप्त सोर्सिंग',
+      'trust_badge_2': '100% बोदिनायक्कनूर एवं इडुक्की नीलामी',
+      'trust_badge_3': 'लैब नमी ≤ 10.5% • उच्च सिनेओल',
+      'trust_badge_4': '24 घंटे में एक्सप्रेस एयर डिस्पैच'
     },
     'ta': {
       'stat_years': 'ஆண்டுகளின் பாரம்பரியம்',
@@ -1098,7 +1108,12 @@ document.addEventListener('DOMContentLoaded', () => {
       'faq_a5': 'நாங்கள் ஈரப்பதத்தை 12% க்கும் குறைவாக பராமரித்து, உணவு தர பாலி லைனர்கள் மற்றும் சீல் செய்யப்பட்ட அட்டைப் பெட்டிகளில் பேக் செய்து ஈரப்பதம் உறிஞ்சப்படாமல் பாதுகாக்கிறோம்.',
       'faq_subtitle': 'எங்கள் தயாரிப்புகள், ஆர்டர் செய்யும் முறை, விநியோகம் மற்றும் வணிக சான்றிதழ்கள் குறித்த அடிக்கடி கேட்கப்படும் கேள்விகளுக்கான பதில்களைக் கண்டறியவும்.',
       'faq_q6': 'சர்வதேச ஏற்றுமதியை ஆதரிக்கிறீர்களா?',
-      'faq_a6': 'ஆம், மத்திய கிழக்கு, தென்கிழக்கு ஆசியா, ஐரோப்பா மற்றும் அமெரிக்க நாடுகளுக்கான முழுமையான ஆவணங்கள், தாவர சுகாதார சான்றிதழ்கள், ஸ்பைசஸ் போர்டு அனுமதி மற்றும் துறைமுக தளவாடங்களை நாங்கள் கையாளுகிறோம்.'
+      'faq_a6': 'ஆம், மத்திய கிழக்கு, தென்கிழக்கு ஆசியா, ஐரோப்பா மற்றும் அமெரிக்க நாடுகளுக்கான முழுமையான ஆவணங்கள், தாவர சுகாதார சான்றிதழ்கள், ஸ்பைசஸ் போர்டு அனுமதி மற்றும் துறைமுக தளவாடங்களை நாங்கள் கையாளுகிறோம்.',
+      'faq_title': 'அடிக்கடி கேட்கப்படும் கேள்விகள்',
+      'trust_badge_1': 'ஸ்பைசஸ் போர்டு உரிமம் பெற்ற கொள்முதல்',
+      'trust_badge_2': '100% போடிநாயக்கனூர் & இடுக்கி ஏலங்கள்',
+      'trust_badge_3': 'ஆய்வக ஈரப்பதம் ≤ 10.5% • உயர் சினியோல்',
+      'trust_badge_4': '24 மணி நேர விரைவு விமான ஏற்றுமதி'
     }
   };
 
