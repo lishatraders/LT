@@ -1,4 +1,19 @@
 User-agent: *
 Allow: /
+Allow: /assets/
+Allow: /assets/images/
+Allow: /style.css
+Allow: /app.js
 
+User-agent: Googlebot
+Allow: /
+
+User-agent: Googlebot-Image
+Allow: /assets/
+Allow: /assets/images/
+
+User-agent: Bingbot
+Allow: /
+
+# Canonical Multilingual XML Sitemap
 Sitemap: https://lishatraders.github.io/LT/sitemap.xml
