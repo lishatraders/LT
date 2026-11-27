@@ -6175,12 +6175,7 @@ img.clickable-spec:hover {
 }
 
 .color-dot {
-  width: 14px;
-  height: 14px;
-  border-radius: 50%;
-  display: inline-block;
-  box-shadow: 0 1px 3px rgba(0,0,0,0.2);
-  flex-shrink: 0;
+  display: none !important;
 }
 
 .dot-fancy {
