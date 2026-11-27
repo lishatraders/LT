@@ -26,6 +26,8 @@ window.selectSiteLanguage = function(lang) {
 };
 
 document.addEventListener('DOMContentLoaded', () => {
+    // Remove any color circle dots immediately on load
+    document.querySelectorAll('.color-dot, .dot-fancy, .dot-colour, .dot-avg, [class*="dot-"]').forEach(el => el.remove());
 
   /* ==========================================================================
      TRANSLATIONS DICTIONARY (EN, HI, TA)
@@ -1868,6 +1870,8 @@ document.addEventListener('DOMContentLoaded', () => {
       } else {
         mColorSelector.classList.remove('yellow-palette');
       }
+      // Auto-purge any color circle dots from DOM
+      mColorSelector.querySelectorAll('.color-dot, .dot-fancy, .dot-colour, .dot-avg, [class*="dot-"]').forEach(el => el.remove());
       const btns = mColorSelector.querySelectorAll('.modal-color-btn');
       btns.forEach(btn => {
         const cVal = btn.getAttribute('data-color');
@@ -4497,6 +4501,8 @@ function openBulkModal(grade, variety, colorProfile = 'colour') {
 
   const bulkColorSelector = document.getElementById('bulk-color-selector');
   if (bulkColorSelector) {
+    // Auto-purge any color circle dots from DOM
+    bulkColorSelector.querySelectorAll('.color-dot, .dot-fancy, .dot-colour, .dot-avg, [class*="dot-"]').forEach(el => el.remove());
     const btns = bulkColorSelector.querySelectorAll('.bulk-color-btn');
     btns.forEach(b => {
       if (b.getAttribute('data-color') === cleanColor) {

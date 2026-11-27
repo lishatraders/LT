@@ -6174,35 +6174,26 @@ img.clickable-spec:hover {
   box-shadow: 0 2px 8px rgba(191, 161, 54, 0.2);
 }
 
-.color-dot {
+/* Permanent removal of color palette dots / circles */
+.color-dot,
+.dot-fancy,
+.dot-colour,
+.dot-avg,
+[class*="color-dot"],
+[class*="dot-fancy"],
+[class*="dot-colour"],
+[class*="dot-avg"],
+.modal-color-btn > span:first-child:not(.color-name),
+.color-radio-btn > span:first-child:not([data-translate]),
+.bulk-color-btn > span:first-child:not([data-translate]) {
   display: none !important;
-}
-
-.dot-fancy {
-  background: linear-gradient(135deg, #18793b, #0c4d22);
-}
-
-.dot-colour {
-  background: linear-gradient(135deg, #37a35e, #23783f);
-}
-
-.dot-avg {
-  background: linear-gradient(135deg, #7ba864, #598045);
-}
-
-.yellow-palette .dot-fancy,
-.yellow-mode .dot-fancy {
-  background: linear-gradient(135deg, #ffd700, #c89600);
-}
-
-.yellow-palette .dot-colour,
-.yellow-mode .dot-colour {
-  background: linear-gradient(135deg, #f0c040, #bd8e15);
-}
-
-.yellow-palette .dot-avg,
-.yellow-mode .dot-avg {
-  background: linear-gradient(135deg, #eedb8a, #baa14e);
+  width: 0 !important;
+  height: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  opacity: 0 !important;
+  visibility: hidden !important;
+  pointer-events: none !important;
 }
 
 .color-name {
