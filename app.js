@@ -1188,8 +1188,8 @@ document.addEventListener('DOMContentLoaded', () => {
         }
       });
     }, {
-      threshold: 0.1,
-      rootMargin: '0px 0px -50px 0px'
+      threshold: 0.02,
+      rootMargin: '0px 0px -20px 0px'
     });
 
     revealElements.forEach(el => revealObserver.observe(el));
@@ -1892,6 +1892,10 @@ document.addEventListener('DOMContentLoaded', () => {
     const priceInfo = (typeof window.getDailyPriceRange === 'function')
       ? window.getDailyPriceRange(activeModalGradeKey, variety, activeModalColorProfile)
       : null;
+    const ratePillEl = document.getElementById('modal-rate-status-pill');
+    if (ratePillEl) {
+      ratePillEl.innerText = apiFetchFailed ? 'Indicative Base Rate' : 'Live Auction Rate';
+    }
 
     if (priceInfo) {
       if (mRateNum) mRateNum.innerText = (priceInfo.avg || 0).toLocaleString('en-IN');
@@ -2578,8 +2582,8 @@ document.addEventListener('DOMContentLoaded', () => {
   /* ----------------------------------------------------------
      getDailyPriceRange — wrapper used throughout the calc
   ---------------------------------------------------------- */
-  const getDailyPriceRange = (grade, variety = 'green', colorProfile = 'colour') => {
-    if (apiFetchFailed) return null;   // API down — show error
+  const getDailyPriceRange = (grade, variety = 'green', colorProfile = 'colour', allowFallback = false) => {
+    if (apiFetchFailed && !allowFallback) return null;   // API down — show error in live calculator
     let base = getLivePrice(grade, variety);
     if (!base) {
       let cleanGrade = grade ? grade.replace('-yellow', '').trim() : '7.5mm';
@@ -2599,7 +2603,9 @@ document.addEventListener('DOMContentLoaded', () => {
 
     return { min, max, avg, diff };
   };
-  window.getDailyPriceRange = getDailyPriceRange;
+  window.getDailyPriceRange = (grade, variety = 'green', colorProfile = 'colour') => {
+    return getDailyPriceRange(grade, variety, colorProfile, true);
+  };
 
   const getSelectedGrade = () => {
     const activeGradeBtn = calcGradeSelector.querySelector('.grade-radio-btn.selected');
@@ -2724,7 +2730,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
       // Also sync existing item in myQuoteItems
       if (typeof myQuoteItems !== 'undefined') {
-        const existingQuote = myQuoteItems.find(i => !i.isSample && i.variety === calcVariety && i.grade === details.grade);
+        const existingQuote = myQuoteItems.find(i => !i.isSample && i.variety === calcVariety && i.grade === details.grade && (i.colorProfile || 'colour') === details.colorProfile);
         if (existingQuote) {
           existingQuote.qty = existing.qty;
           existingQuote.qtyKg = existing.qty;
@@ -3031,11 +3037,11 @@ document.addEventListener('DOMContentLoaded', () => {
         samples: samples
       };
 
-      // When samples are added, show ONLY the checkout button
+      // Show Sample Checkout button; keep WhatsApp/Email visible if bulk items are also present
       if (chkBtn) chkBtn.style.display = 'inline-flex';
       if (chkBtnAmt) chkBtnAmt.innerText = '₹' + totalSamplePayable.toLocaleString('en-IN');
-      if (waBtn) waBtn.style.display = 'none';
-      if (emailBtn) emailBtn.style.display = 'none';
+      if (waBtn) waBtn.style.display = bulks.length > 0 ? 'inline-flex' : 'none';
+      if (emailBtn) emailBtn.style.display = bulks.length > 0 ? 'inline-flex' : 'none';
 
       // Update modal display elements
       const podsEl = document.getElementById('chk-pods-cost');
@@ -3828,7 +3834,7 @@ document.addEventListener('DOMContentLoaded', () => {
     if (activeModalGradeKey && typeof openModal === 'function') {
       const specModalEl = document.getElementById('product-modal');
       if (specModalEl && specModalEl.classList.contains('open')) {
-        openModal(activeModalGradeKey);
+        openModal(activeModalGradeKey, activeModalColorProfile);
       }
     }
   };
@@ -3958,7 +3964,7 @@ document.addEventListener('DOMContentLoaded', () => {
           }
         }
       });
-    }, { threshold: 0.15 });
+    }, { threshold: 0.03 });
 
     // Add reveal-fade-up class dynamically to section layout wrappers (exclude gallery-grid so photos render instantly)
     document.querySelectorAll('.section-head, .why-photo-panel, .reveal-right, .process-steps, .step-desc-box, .packaging-grid, .calculator-box, .cta-section').forEach(el => {
@@ -4680,14 +4686,15 @@ function resetSamplePaymentState() {
 window.resetSamplePaymentState = resetSamplePaymentState;
 
 // Sample Modal Toggles & Direct Online Payment Flow
-function openSampleModal(grade, variety) {
+function openSampleModal(grade, variety, colorProfile = 'colour') {
   // Clear any past payment so new product / package has fresh payment state
   
   let isYellow = (variety === 'yellow' || (grade && grade.includes('-yellow')));
   let cleanGrade = grade ? grade.replace('-yellow', '').trim() : '7.5mm';
   let cleanVariety = isYellow ? 'yellow' : 'green';
+  let cleanColor = colorProfile || 'colour';
   
-  currentActiveProduct = { grade: cleanGrade, rawGrade: grade, variety: cleanVariety };
+  currentActiveProduct = { grade: cleanGrade, rawGrade: grade, variety: cleanVariety, colorProfile: cleanColor };
   const gradeNamesObj = window.currentGradeNames || (typeof currentGradeNames !== 'undefined' ? currentGradeNames : defaultGradeNames);
   const gradeName = (gradeNamesObj && gradeNamesObj[cleanGrade]) || defaultGradeNames[cleanGrade] || cleanGrade;
   const varietyName = cleanVariety === 'yellow' ? 'Fruit Cardamom (Yellow/Pale)' : 'Green Cardamom';
