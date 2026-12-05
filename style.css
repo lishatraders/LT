@@ -7158,6 +7158,56 @@ img[width][height] {
   letter-spacing: 0.01em;
 }
 
+.calc-trade-notice {
+  background: rgba(255, 255, 255, 0.78);
+  border: 1px solid rgba(197, 160, 89, 0.28);
+  border-left: 2.5px solid var(--gold, #c5a059);
+  border-radius: 8px;
+  padding: 12px 14px;
+  margin-bottom: 18px;
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.calc-notice-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.calc-notice-icon {
+  width: 26px;
+  height: 26px;
+  border-radius: 6px;
+  background: rgba(15, 44, 25, 0.06);
+  color: var(--green-900, #0f2c19);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+
+.calc-notice-body {
+  font-size: 12.5px;
+  line-height: 1.5;
+  color: #475569;
+}
+
+.calc-notice-body strong {
+  color: var(--green-900, #0f2c19);
+  font-weight: 700;
+  margin-right: 5px;
+}
+
+.calc-notice-divider {
+  height: 1px;
+  background: rgba(197, 160, 89, 0.2);
+  width: 100%;
+}
+
 .mobile-floating-whatsapp {
   display: none;
 }

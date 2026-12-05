@@ -229,7 +229,7 @@
   <link
     href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=DM+Sans:wght@400;500;600;700&family=Mukta:wght@400;500;600;700&family=Pavanam&family=Cinzel+Decorative:wght@700&family=Praise&display=swap"
     rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=10.6">
+  <link rel="stylesheet" href="style.css?v=10.7">
   <script>
     (function() {
       try {
@@ -974,9 +974,26 @@
 
 
     
-            <div style="background: rgba(255,255,255,0.7); border: 1px solid rgba(197, 160, 89, 0.35); border-radius: 8px; padding: 10px 14px; margin-bottom: 16px; font-size: 12px; color: #475569; line-height: 1.5; text-align: left;">
-              <div style="margin-bottom: 3px;">⏱️ <strong>Price Validity:</strong> Quotes are benchmarked to daily Bodinayakanur Spices Board auctions and valid for 24 hours.</div>
-              <div>⚖️ <strong>Order Minimums:</strong> Commercial wholesale MOQ is 20 kg (1 master carton). For trial quality testing, 100g sample packs can be ordered above.</div>
+            <div class="calc-trade-notice">
+              <div class="calc-notice-row">
+                <span class="calc-notice-icon" aria-hidden="true">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+                </span>
+                <div class="calc-notice-body">
+                  <strong>Price Validity</strong>
+                  <span>Quotes are benchmarked to daily Bodinayakanur Spices Board auctions and valid for 24 hours.</span>
+                </div>
+              </div>
+              <div class="calc-notice-divider"></div>
+              <div class="calc-notice-row">
+                <span class="calc-notice-icon" aria-hidden="true">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"></path><path d="m3.3 7 8.7 5 8.7-5"></path><path d="M12 22V12"></path></svg>
+                </span>
+                <div class="calc-notice-body">
+                  <strong>Order Minimums</strong>
+                  <span>Commercial wholesale MOQ is 20 kg (1 master carton). For trial quality testing, 100g sample packs can be ordered above.</span>
+                </div>
+              </div>
             </div>
 
             <div class="calc-btn-group" id="calc-inquiry-btn-group">
@@ -2185,7 +2202,7 @@
 
   <script src="assets/js/qrcode.min.js?v=8.8"></script>
   <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
-  <script src="app.js?v=10.6"></script>
+  <script src="app.js?v=10.7"></script>
 </body>
 
 </html>
