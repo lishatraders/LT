@@ -3027,12 +3027,18 @@ document.addEventListener('DOMContentLoaded', () => {
     
     if (samples.length > 0) {
       const samplePodsCost = samples.reduce((acc, i) => acc + (i.totalPrice || i.priceAvg || 0), 0);
-      const flightCourierCost = 150;
+      const zoneSelect = document.getElementById('chk-ship-zone');
+      const activeZone = (zoneSelect && zoneSelect.value) ? zoneSelect.value : 'rest';
+      const courierInfo = (typeof window.calculateCourierCharge === 'function')
+        ? window.calculateCourierCharge(sampleGrams, activeZone)
+        : { charge: 95, zone: 'rest', zoneLabel: 'Rest of India', slabLabel: 'Up to 100g', totalGrams: sampleGrams };
+      const flightCourierCost = courierInfo.charge;
       const totalSamplePayable = samplePodsCost + flightCourierCost;
       
       window.currentEstSampleCalculation = {
         samplePodsCost: samplePodsCost,
         flightCourierCost: flightCourierCost,
+        courierInfo: courierInfo,
         totalSamplePayable: totalSamplePayable,
         samples: samples
       };
@@ -3046,11 +3052,13 @@ document.addEventListener('DOMContentLoaded', () => {
       // Update modal display elements
       const podsEl = document.getElementById('chk-pods-cost');
       const flightEl = document.getElementById('chk-flight-cost');
+      const metaEl = document.getElementById('chk-courier-meta');
       const totalEl = document.getElementById('chk-total-cost');
       const proceedTextEl = document.getElementById('btn-chk-proceed-text');
 
       if (podsEl) podsEl.innerText = '₹' + samplePodsCost.toLocaleString('en-IN');
       if (flightEl) flightEl.innerText = '₹' + flightCourierCost.toLocaleString('en-IN');
+      if (metaEl) metaEl.innerText = `${courierInfo.slabLabel} • ${courierInfo.zoneLabel}`;
       if (totalEl) totalEl.innerText = '₹' + totalSamplePayable.toLocaleString('en-IN');
       if (proceedTextEl) proceedTextEl.innerText = `💳 Proceed to Razorpay Payment (₹${totalSamplePayable.toLocaleString('en-IN')}) →`;
     } else {
@@ -4316,6 +4324,100 @@ document.addEventListener('DOMContentLoaded', () => {
 
 
 /* ==========================================================================
+   DOMESTIC SHIPPING & COURIER RATE ENGINE
+   Slabs: Up to 100g, 500g, 1kg, 2kg, 5kg, >5kg
+   Zones: local, state, metro, rest, remote
+   ========================================================================== */
+window.detectShippingZoneFromPincode = function(pincode) {
+  const pin = String(pincode || '').replace(/\D/g, '');
+  if (pin.length < 3) return 'rest';
+
+  // Local / Intra-City (Bodinayakanur / Theni district: 625xxx)
+  if (pin.startsWith('625')) return 'local';
+
+  // Within State (Tamil Nadu & Puducherry: 60xxxx - 64xxxx)
+  const p2 = parseInt(pin.slice(0, 2), 10);
+  if (p2 >= 60 && p2 <= 64) return 'state';
+
+  // Remote / Special Zones (J&K/Ladakh 18-19, Sikkim 737, Andaman 744, NE 78-79, Lakshadweep 68255)
+  if (p2 === 18 || p2 === 19 || p2 === 78 || p2 === 79 || pin.startsWith('737') || pin.startsWith('744') || pin.startsWith('68255')) {
+    return 'remote';
+  }
+
+  // Metro to Metro (Delhi/NCR, Mumbai, Bengaluru, Hyderabad, Kolkata, Pune, Ahmedabad)
+  const p3 = pin.slice(0, 3);
+  if (['110', '122', '201', '400', '411', '500', '560', '700', '380'].includes(p3)) {
+    return 'metro';
+  }
+
+  return 'rest';
+};
+
+window.calculateCourierCharge = function(totalGrams, zoneOrPincode = 'rest') {
+  const grams = Math.max(1, parseFloat(totalGrams) || 50);
+  const validZones = ['local', 'state', 'metro', 'rest', 'remote'];
+  const zone = validZones.includes(zoneOrPincode)
+    ? zoneOrPincode
+    : window.detectShippingZoneFromPincode(zoneOrPincode);
+
+  const zoneLabels = {
+    local: 'Local / Intra-City',
+    state: 'Within State (TN)',
+    metro: 'Metro to Metro',
+    rest: 'Rest of India',
+    remote: 'Remote / Special Zone'
+  };
+
+  // Indicative domestic shipping rates (midpoint of published slab bands)
+  const slabs = [
+    { maxG: 100,  label: 'Up to 100g', rates: { local: 38,  state: 60,  metro: 75,  rest: 95,  remote: 120 } },
+    { maxG: 500,  label: 'Up to 500g', rates: { local: 50,  state: 85,  metro: 110, rest: 130, remote: 165 } },
+    { maxG: 1000, label: 'Up to 1 kg', rates: { local: 68,  state: 110, metro: 135, rest: 158, remote: 200 } },
+    { maxG: 2000, label: 'Up to 2 kg', rates: { local: 100, state: 155, metro: 190, rest: 218, remote: 270 } },
+    { maxG: 5000, label: 'Up to 5 kg', rates: { local: 180, state: 255, metro: 315, rest: 355, remote: 435 } }
+  ];
+  const extraPerKg = { local: 28, state: 33, metro: 40, rest: 45, remote: 53 };
+
+  let charge = 95;
+  let slabLabel = 'Up to 100g';
+
+  if (grams <= 5000) {
+    const matched = slabs.find(s => grams <= s.maxG) || slabs[slabs.length - 1];
+    charge = matched.rates[zone];
+    slabLabel = matched.label;
+  } else {
+    const extraKg = Math.ceil((grams - 5000) / 1000);
+    charge = slabs[4].rates[zone] + (extraKg * extraPerKg[zone]);
+    slabLabel = `Above 5 kg (${(grams / 1000).toFixed(1)} kg)`;
+  }
+
+  return {
+    charge,
+    zone,
+    zoneLabel: zoneLabels[zone] || 'Rest of India',
+    slabLabel,
+    totalGrams: grams
+  };
+};
+
+window.onCheckoutPincodeOrZoneChange = function(fromPincode = false) {
+  const pinEl = document.getElementById('chk-ship-pincode');
+  const zoneEl = document.getElementById('chk-ship-zone');
+  if (fromPincode && pinEl && zoneEl) {
+    const pin = pinEl.value.replace(/\D/g, '');
+    if (pin.length >= 3) {
+      zoneEl.value = window.detectShippingZoneFromPincode(pin);
+    }
+  }
+  if (typeof window.updateQuote === 'function') {
+    window.updateQuote();
+  }
+  if (typeof window.updateSampleModalCalculations === 'function') {
+    window.updateSampleModalCalculations();
+  }
+};
+
+/* ==========================================================================
    MY QUOTE SYSTEM & ESTIMATE QUANTITY LOGIC
    ========================================================================== */
 
@@ -4790,8 +4892,10 @@ function updateSampleModalCalculations() {
 
   const weightKg = weightGrams / 1000;
   const podCost = Math.round(weightKg * ratePerKg);
-  // Explicitly itemized flight / air express courier charges:
-  const flightCharge = weightGrams > 250 ? 200 : 150;
+  const zoneSelect = document.getElementById('chk-ship-zone');
+  const activeZone = (zoneSelect && zoneSelect.value) ? zoneSelect.value : 'rest';
+  const courierInfo = window.calculateCourierCharge(weightGrams, activeZone);
+  const flightCharge = courierInfo.charge;
   const totalPayable = podCost + flightCharge;
 
   currentSampleCalculation = {
@@ -4800,6 +4904,7 @@ function updateSampleModalCalculations() {
     ratePerKg: ratePerKg,
     podCost: podCost,
     flightCharge: flightCharge,
+    courierInfo: courierInfo,
     totalPayable: totalPayable
   };
   window.currentSampleCalculation = currentSampleCalculation;
@@ -4814,7 +4919,7 @@ function updateSampleModalCalculations() {
   if (calcQtyEl) calcQtyEl.innerText = `${weightGrams} grams (${weightKg < 1 ? weightKg.toFixed(2) : weightKg} kg)`;
   if (calcRateEl) calcRateEl.innerText = '₹' + ratePerKg.toLocaleString('en-IN') + ' / kg';
   if (calcPodCostEl) calcPodCostEl.innerText = '₹' + podCost.toLocaleString('en-IN');
-  if (calcFlightEl) calcFlightEl.innerText = '₹150 (Consolidated at Checkout)';
+  if (calcFlightEl) calcFlightEl.innerText = `₹${flightCharge.toLocaleString('en-IN')} (${courierInfo.slabLabel} · ${courierInfo.zoneLabel})`;
   if (calcTotalEl) calcTotalEl.innerText = '₹' + podCost.toLocaleString('en-IN');
   if (addBtnCost) addBtnCost.innerText = '₹' + podCost.toLocaleString('en-IN');
 }
