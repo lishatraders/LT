@@ -7253,50 +7253,8 @@ img[width][height] {
     width: 33px;
     height: 33px;
   }
-  .hero {
-    padding: 20px 0 42px;
-  }
-  .hero-grid {
-    gap: 28px;
-  }
-  .hero-content {
-    text-align: center;
-  }
-  .hero-content .eyebrow {
-    justify-content: center;
-    margin-bottom: 8px;
-  }
-  .hero-seo-sub {
-    margin: 0 auto 8px !important;
-    text-align: center;
-  }
-  .hero-content h1 {
-    font-size: 34px;
-    line-height: 1.15;
-    margin-bottom: 14px;
-  }
-  .hero-content p {
-    font-size: 15.5px;
-    line-height: 1.6;
-    margin: 0 auto 22px;
-    max-width: 100%;
-  }
-  .hero-buttons {
-    flex-direction: column;
-    align-items: stretch;
-    gap: 10px;
-    width: 100%;
-  }
-  .hero-buttons .btn {
-    width: 100%;
-    justify-content: center;
-    text-align: center;
-  }
   .hero-trust-stripe {
     grid-template-columns: 1fr;
     gap: 8px;
-    margin-top: 18px;
-    padding-top: 14px;
-    text-align: left;
   }
 }
