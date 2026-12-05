@@ -5343,42 +5343,40 @@ img.clickable-spec:hover {
 }
 
 
-/* Floating Quote Button */
+/* Header Quote Cart Button (Placed near Language Switcher) */
 #floating-quote-btn {
-  position: fixed;
-  bottom: 28px;
-  right: 28px;
-  width: 54px;
-  height: 54px;
+  position: relative;
+  width: 38px;
+  height: 38px;
   background: var(--green-900);
   color: #fff;
+  border: none;
   border-radius: 50%;
   padding: 0;
-  display: flex;
+  display: inline-flex;
   align-items: center;
   justify-content: center;
-  box-shadow: 0 4px 15px rgba(15, 44, 25, 0.3);
+  box-shadow: 0 2px 8px rgba(15, 44, 25, 0.22);
   cursor: pointer;
-  z-index: 999;
-  font-weight: 600;
-  font-size: 15px;
-  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  z-index: 10;
+  flex-shrink: 0;
+  transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
   overflow: visible;
 }
 #floating-quote-btn:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 6px 20px rgba(15, 44, 25, 0.4);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(15, 44, 25, 0.32);
 }
 #floating-quote-badge {
   position: absolute;
-  top: -4px;
-  right: -4px;
+  top: -5px;
+  right: -5px;
   background: #c5a059;
   color: #0f2c19;
-  font-size: 11px;
+  font-size: 10px;
   font-weight: 800;
-  width: 21px;
-  height: 21px;
+  width: 18px;
+  height: 18px;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -5386,13 +5384,11 @@ img.clickable-spec:hover {
   border: 2px solid #ffffff;
   margin-left: 0;
 }
-@media (max-width: 767px) {
+@media (max-width: 900px) {
   #floating-quote-btn {
-    bottom: 20px;
-    right: 20px;
-    width: 50px;
-    height: 50px;
-    padding: 0;
+    order: 2;
+    width: 36px;
+    height: 36px;
   }
 }
 
@@ -7226,7 +7222,7 @@ img[width][height] {
     align-items: center;
     gap: 8px;
     position: fixed;
-    bottom: 74px;
+    bottom: 20px;
     right: 20px;
     left: auto;
     background: #25D366;
