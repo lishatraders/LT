@@ -393,7 +393,7 @@ document.addEventListener('DOMContentLoaded', () => {
       'trust_badge_1': 'Spices Board Licensed Sourcing',
       'trust_badge_2': '100% Bodinayakanur & Idukki Auctions',
       'trust_badge_3': 'Lab Moisture ≤ 10.5% • High Cineole',
-      'trust_badge_4': '24h Express Air Dispatch'
+      'trust_badge_4': '24h Dispatch'
     },
     'hi': {
       'stat_years': 'वर्षों की विरासत',
@@ -754,7 +754,7 @@ document.addEventListener('DOMContentLoaded', () => {
       'trust_badge_1': 'स्पाइसेस बोर्ड लाइसेंस प्राप्त सोर्सिंग',
       'trust_badge_2': '100% बोदिनायक्कनूर एवं इडुक्की नीलामी',
       'trust_badge_3': 'लैब नमी ≤ 10.5% • उच्च सिनेओल',
-      'trust_badge_4': '24 घंटे में एक्सप्रेस एयर डिस्पैच'
+      'trust_badge_4': '24 घंटे में डिस्पैच'
     },
     'ta': {
       'stat_years': 'ஆண்டுகளின் பாரம்பரியம்',
@@ -1115,7 +1115,7 @@ document.addEventListener('DOMContentLoaded', () => {
       'trust_badge_1': 'ஸ்பைசஸ் போர்டு உரிமம் பெற்ற கொள்முதல்',
       'trust_badge_2': '100% போடிநாயக்கனூர் & இடுக்கி ஏலங்கள்',
       'trust_badge_3': 'ஆய்வக ஈரப்பதம் ≤ 10.5% • உயர் சினியோல்',
-      'trust_badge_4': '24 மணி நேர விரைவு விமான ஏற்றுமதி'
+      'trust_badge_4': '24 மணி நேரத்தில் அனுப்புதல்'
     }
   };
 
