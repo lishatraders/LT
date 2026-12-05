@@ -7220,8 +7220,8 @@ img[width][height] {
   bottom: 28px;
   right: 28px;
   left: auto;
-  width: 54px;
-  height: 54px;
+  width: 62px;
+  height: 62px;
   background: #25D366;
   color: #ffffff !important;
   padding: 0;
@@ -7246,8 +7246,12 @@ img[width][height] {
   .mobile-floating-whatsapp {
     bottom: 20px;
     right: 20px;
-    width: 50px;
-    height: 50px;
+    width: 56px;
+    height: 56px;
+  }
+  .mobile-floating-whatsapp svg {
+    width: 31px;
+    height: 31px;
   }
   .hero-trust-stripe {
     grid-template-columns: 1fr;
