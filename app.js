@@ -333,6 +333,7 @@ document.addEventListener('DOMContentLoaded', () => {
       'wa_packed_in': 'packed in',
       'wa_bags': 'bags',
       'contact_legal_terms': 'I have read and agree to the',
+      'contact_legal_all': 'I have read and agree to the <a href="terms-and-conditions.html" target="_blank" id="link-contact-terms">Terms &amp; Conditions</a> and <a href="privacy-policy.html" target="_blank" id="link-contact-privacy">Privacy Policy</a>, and confirm that the information provided is accurate and authorized for this business inquiry.',
       'contact_legal_terms_link': 'Terms &amp; Conditions',
       'contact_legal_privacy': 'I have read and understood the',
       'contact_legal_privacy_link': 'Privacy Policy',
@@ -691,6 +692,7 @@ document.addEventListener('DOMContentLoaded', () => {
       'wa_packed_in': 'पैकेजिंग',
       'wa_bags': 'बैग',
       'contact_legal_terms': 'मैंने पढ़ लिया है और सहमत हूँ',
+      'contact_legal_all': 'मैंने <a href="terms-and-conditions-hi.html" target="_blank" id="link-contact-terms">नियम व शर्तें</a> और <a href="privacy-policy-hi.html" target="_blank" id="link-contact-privacy">गोपनीयता नीति</a> पढ़ ली है और उनसे सहमत हूँ, तथा पुष्टि करता हूँ कि दी गई जानकारी सटीक और इस व्यावसायिक पूछताछ के लिए अधिकृत है।',
       'contact_legal_terms_link': 'नियम व शर्तें',
       'contact_legal_privacy': 'मैंने पढ़ लिया है और समझ लिया है',
       'contact_legal_privacy_link': 'गोपनीयता नीति',
@@ -1052,6 +1054,7 @@ document.addEventListener('DOMContentLoaded', () => {
       'wa_packed_in': 'பேக்கிங்',
       'wa_bags': 'பைகள்',
       'contact_legal_terms': 'நான் படித்து ஏற்றுக்கொள்கிறேன்',
+      'contact_legal_all': 'நான் <a href="terms-and-conditions-ta.html" target="_blank" id="link-contact-terms">விதிமுறைகள் மற்றும் நிபந்தனைகள்</a> மற்றும் <a href="privacy-policy-ta.html" target="_blank" id="link-contact-privacy">தனியுரிமை கொள்கை</a> ஆகியவற்றை படித்து ஏற்றுக்கொள்கிறேன், மேலும் வழங்கப்பட்ட தகவல்கள் துல்லியமானவை மற்றும் இந்த வணிக விசாரணைக்கு அங்கீகரிக்கப்பட்டவை என உறுதிப்படுத்துகிறேன்.',
       'contact_legal_terms_link': 'விதிமுறைகள் மற்றும் நிபந்தனைகள்',
       'contact_legal_privacy': 'நான் படித்து புரிந்து கொண்டேன்',
       'contact_legal_privacy_link': 'தனியுரிமை கொள்கை',
@@ -3434,13 +3437,9 @@ document.addEventListener('DOMContentLoaded', () => {
   
   const validateCompliance = () => {
     const terms = document.getElementById('agree-terms');
-    const privacy = document.getElementById('agree-privacy');
-    const accuracy = document.getElementById('agree-accuracy');
-    if (terms && privacy && accuracy) {
-      if (!terms.checked || !privacy.checked || !accuracy.checked) {
-        alert('Please check all three compliance checkboxes to confirm you agree to our Terms, Privacy Policy, and accuracy statement.');
-        return false;
-      }
+    if (terms && !terms.checked) {
+      alert('Please check the confirmation box to agree to our Terms & Conditions, Privacy Policy, and accuracy statement.');
+      return false;
     }
     return true;
   };
