@@ -3133,7 +3133,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const pincode = pinEl ? pinEl.value.trim() : '';
 
     if (!name || !phone || !address || !pincode) {
-      alert('Please enter your Delivery Name, Mobile/WhatsApp Number, Door Address, and Pincode for express air dispatch.');
+      alert('Please enter your Delivery Name, Mobile/WhatsApp Number, Door Address, and Pincode for express courier dispatch.');
       if (!name && nameEl) nameEl.focus();
       else if (!phone && phoneEl) phoneEl.focus();
       else if (!address && addrEl) addrEl.focus();
@@ -3246,7 +3246,7 @@ document.addEventListener('DOMContentLoaded', () => {
         `*Email:* ${details.email || 'N/A'}\n` +
         `*Address:* ${details.address}, ${details.city} - ${details.pincode}\n` +
         `----------------------------------------\n` +
-        `Payment verified via Razorpay gateway. Please book 24h Express Flight Courier dispatch with tracking number.`;
+        `Payment verified via Razorpay gateway. Please book 24h Express Courier dispatch with tracking number.`;
       waBtn.href = `https://wa.me/919342153357?text=${encodeURIComponent(waMsg)}`;
     }
 
@@ -3258,7 +3258,7 @@ document.addEventListener('DOMContentLoaded', () => {
       `Consignment ID: ${orderId}\n` +
       `Payment Status: SUCCESSFUL & PAID (VERIFIED)\n` +
       `Razorpay Payment ID: ${paymentId}\n` +
-      `Amount Paid: INR ${details.totalRupees} (Sample Pods + Air Flight Courier)\n` +
+      `Amount Paid: INR ${details.totalRupees} (Sample Pods + Express Courier)\n` +
       `Payment Gateway: Razorpay Test Mode\n\n` +
       `ORDER ITEMS:\n` +
       `${itemsSummary}\n\n` +
@@ -3269,7 +3269,7 @@ document.addEventListener('DOMContentLoaded', () => {
       `Door Address: ${details.address}\n` +
       `City / District: ${details.city}\n` +
       `Pincode: ${details.pincode}\n\n` +
-      `Dispatch Mode: 24h Express Air Courier / Flight Cargo\n` +
+      `Dispatch Mode: 24h Express Courier\n` +
       `============================================================`;
 
     if (emailReceiptBtn) {
@@ -3296,7 +3296,7 @@ document.addEventListener('DOMContentLoaded', () => {
           Customer_Email: details.email || 'Not provided',
           Delivery_Address: `${details.address}, ${details.city} - ${details.pincode}`,
           Sample_Items: itemsSummary,
-          Dispatch_Timeline: '24h Express Flight Courier'
+          Dispatch_Timeline: '24h Express Courier'
         })
       }).then(r => r.json()).catch(() => {});
     } catch(err) {}
