@@ -229,7 +229,7 @@
   <link
     href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=DM+Sans:wght@400;500;600;700&family=Mukta:wght@400;500;600;700&family=Pavanam&family=Cinzel+Decorative:wght@700&family=Praise&display=swap"
     rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=9.4">
+  <link rel="stylesheet" href="style.css?v=9.3">
   <script>
     (function() {
       try {
@@ -795,114 +795,6 @@
             </tr>
           </tbody>
         </table>
-      </div>
-    </div>
-  </section>
-
-  <!-- LIVE SPICES BOARD MARKET & YOUTUBE E-AUCTION STREAM -->
-  <section class="live-market-section" id="live-market">
-    <div class="wrap">
-      <div class="section-head reveal">
-        <div class="eyebrow" data-translate="market_eyebrow">Official Spices Board Sync</div>
-        <h2 data-translate="market_title">Live Cardamom Auction Market &amp; E-Auction Stream</h2>
-        <p data-translate="market_desc">Real-time small cardamom auction benchmarks synced directly from Spices Board of India alongside the official Puttady E-Auction YouTube live stream.</p>
-      </div>
-
-      <div class="market-live-grid reveal">
-        <!-- Left: Spices Board Daily Auction Card -->
-        <div class="sb-auction-card">
-          <div class="sb-card-header">
-            <div class="sb-live-pill">
-              <span class="sb-pulse-dot"></span>
-              <span data-translate="market_badge_live">Spices Board Live Market</span>
-            </div>
-            <span class="sb-date-tag" id="sb-auction-date">Loading...</span>
-          </div>
-
-          <div class="sb-auctioneer-box">
-            <span class="sb-label" data-translate="market_auctioneer_lbl">Auction Centre / Auctioneer</span>
-            <strong id="sb-auctioneer">Spices Board India E-Auction</strong>
-          </div>
-
-          <div class="sb-kpi-grid">
-            <div class="sb-kpi-item">
-              <span class="sb-kpi-lbl" data-translate="market_min_lbl">Min Price</span>
-              <strong class="sb-kpi-val" id="sb-min-price">--</strong>
-              <span class="sb-kpi-unit">₹ / Kg</span>
-            </div>
-            <div class="sb-kpi-item sb-kpi-highlight">
-              <span class="sb-kpi-lbl" data-translate="market_avg_lbl">Avg Auction Price</span>
-              <strong class="sb-kpi-val" id="sb-avg-price">--</strong>
-              <span class="sb-kpi-unit">₹ / Kg</span>
-            </div>
-            <div class="sb-kpi-item">
-              <span class="sb-kpi-lbl" data-translate="market_max_lbl">Max Price</span>
-              <strong class="sb-kpi-val" id="sb-max-price">--</strong>
-              <span class="sb-kpi-unit">₹ / Kg</span>
-            </div>
-          </div>
-
-          <div class="sb-meta-row">
-            <div>
-              <span data-translate="market_lots_lbl">Total Lots:</span>
-              <strong id="sb-lots">--</strong>
-            </div>
-            <div>
-              <span data-translate="market_arrived_lbl">Arrived:</span>
-              <strong id="sb-arrived">-- kg</strong>
-            </div>
-            <div>
-              <span data-translate="market_sold_lbl">Sold:</span>
-              <strong id="sb-sold">-- kg</strong>
-            </div>
-          </div>
-
-          <div class="sb-card-footer">
-            <a href="https://www.indianspices.com/marketing/price/domestic/daily-price.html" target="_blank" rel="noopener noreferrer" class="btn btn-outline sb-source-btn" data-translate="market_btn_verify">
-              Verify on Spices Board ↗
-            </a>
-            <a href="#calculator" class="btn btn-dark sb-calc-btn" data-translate="market_btn_calc">
-              Calculate Wholesale Quote ↓
-            </a>
-          </div>
-          <div class="sb-sync-note" id="sb-sync-time">Auto-synced from indianspices.com</div>
-        </div>
-
-        <!-- Right: YouTube Live E-Auction Channel Player -->
-        <div class="yt-live-card">
-          <div class="yt-card-header">
-            <div class="yt-channel-info">
-              <span class="yt-live-badge">🔴 LIVE E-AUCTION</span>
-              <strong>Spices Board Puttady (@sbeauctionputtady)</strong>
-            </div>
-            <div class="yt-mode-tabs">
-              <button type="button" class="yt-tab-btn active" id="yt-tab-live" onclick="switchAuctionStreamMode('live')" data-translate="yt_tab_live">Live Stream</button>
-              <button type="button" class="yt-tab-btn" id="yt-tab-latest" onclick="switchAuctionStreamMode('latest')" data-translate="yt_tab_latest">Latest Replay</button>
-            </div>
-          </div>
-
-          <div class="yt-embed-wrap">
-            <iframe
-              id="yt-auction-iframe"
-              src="https://www.youtube.com/embed/live_stream?channel=UCwYYic9IzgOVRb_lfMo1-7g&rel=0"
-              title="Spices Board Live E-Auction Puttady"
-              loading="lazy"
-              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-              allowfullscreen>
-            </iframe>
-          </div>
-
-          <div class="yt-latest-bar">
-            <div class="yt-latest-title" id="yt-current-video-title">Official Spices Board E-Auction Live Broadcast (Channel: UCwYYic9IzgOVRb_lfMo1-7g)</div>
-            <div class="yt-video-pills" id="yt-video-pills"></div>
-          </div>
-
-          <div class="yt-card-footer">
-            <a href="https://youtube.com/@sbeauctionputtady?si=6GqhM5kO0ubmy-Tf" target="_blank" rel="noopener noreferrer" class="btn btn-outline yt-channel-btn" data-translate="yt_btn_channel">
-              Open @sbeauctionputtady on YouTube ↗
-            </a>
-          </div>
-        </div>
       </div>
     </div>
   </section>
@@ -2293,7 +2185,7 @@
 
   <script src="assets/js/qrcode.min.js?v=8.8"></script>
   <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
-  <script src="app.js?v=9.4"></script>
+  <script src="app.js?v=9.3"></script>
 </body>
 
 </html>
