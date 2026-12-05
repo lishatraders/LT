@@ -1992,11 +1992,12 @@ input[type="number"]:focus {
   .nav-links {
     position: fixed;
     top: 0;
-    right: -100%;
+    left: -100%;
+    right: auto;
     width: 280px;
     height: 100vh;
     background: var(--cream);
-    box-shadow: -10px 0 30px rgba(0,0,0,0.05);
+    box-shadow: 10px 0 30px rgba(0,0,0,0.08);
     flex-direction: column;
     padding: 100px 40px 40px;
     transition: var(--transition);
@@ -2004,11 +2005,13 @@ input[type="number"]:focus {
   }
   
   .nav-links.open {
-    right: 0;
+    left: 0;
+    right: auto;
   }
   
   .nav {
     padding: 10px 18px; /* Luxury 18px horizontal padding */
+    gap: 12px;
   }
   
   .burger-menu {
@@ -2016,6 +2019,8 @@ input[type="number"]:focus {
     width: 22px;
     height: 18px;
     flex-shrink: 0;
+    order: -1;
+    margin-right: 4px;
   }
   
   .burger-menu span {
@@ -2034,8 +2039,12 @@ input[type="number"]:focus {
   }
   
   .nav-actions {
-    margin-right: 0;
-    gap: 12px;
+    display: contents;
+  }
+
+  .lang-select-wrapper {
+    order: 1;
+    margin-left: auto;
   }
   
   .nav-actions .btn {
@@ -2045,6 +2054,8 @@ input[type="number"]:focus {
   /* --- LUXURY MOBILE BRAND AREA --- */
   .brand-logo {
     gap: 10px;
+    order: 0;
+    margin-right: auto;
   }
 
   /* Hide tagline from sticky mobile header — keep clean like Rolex/Aesop */
