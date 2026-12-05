@@ -1951,6 +1951,19 @@ input[type="number"]:focus {
     text-align: center;
   }
   
+  .hero-seo-sub {
+    margin-left: auto;
+    margin-right: auto;
+    text-align: center;
+  }
+
+  .hero-trust-stripe {
+    max-width: 620px;
+    margin-left: auto;
+    margin-right: auto;
+    text-align: left;
+  }
+
   .hero-content p {
     margin-left: auto;
     margin-right: auto;
