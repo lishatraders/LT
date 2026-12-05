@@ -7269,13 +7269,19 @@ img[width][height] {
     max-width: 100%;
   }
 
-  /* 1. Header: Logo on Left | Language, Menu & Cart on Right */
+  /* 1. Header: Menu & Logo on Left | Language & Cart on Right */
   .nav {
     display: flex;
     align-items: center;
     padding: 10px 20px;
-    gap: 12px;
+    gap: 10px;
     width: 100%;
+  }
+
+  .burger-menu {
+    order: -1;
+    margin-right: 4px;
+    flex-shrink: 0;
   }
 
   .brand-logo {
@@ -7308,14 +7314,8 @@ img[width][height] {
     flex-shrink: 0;
   }
 
-  .burger-menu {
-    order: 2;
-    margin-right: 0;
-    flex-shrink: 0;
-  }
-
   #floating-quote-btn {
-    order: 3;
+    order: 2;
     width: 36px;
     height: 36px;
     flex-shrink: 0;
