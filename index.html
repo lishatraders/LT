@@ -229,7 +229,7 @@
   <link
     href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=DM+Sans:wght@400;500;600;700&family=Mukta:wght@400;500;600;700&family=Pavanam&family=Cinzel+Decorative:wght@700&family=Praise&display=swap"
     rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=9.7">
+  <link rel="stylesheet" href="style.css?v=9.8">
   <script>
     (function() {
       try {
@@ -2050,17 +2050,10 @@
           </div>
           <input type="email" id="chk-ship-email" placeholder="Email Address (for Razorpay receipt)" style="width:100%; padding:8px 10px; border:1px solid #cbd5e1; border-radius:6px; font-size:12.5px; margin-bottom:8px;">
           <textarea id="chk-ship-address" placeholder="Door Address (Street, Building, Landmark) *" rows="2" required style="width:100%; padding:8px 10px; border:1px solid #cbd5e1; border-radius:6px; font-size:12.5px; resize:none; margin-bottom:8px;"></textarea>
-          <div style="display:grid; grid-template-columns: 1fr 1fr; gap:8px; margin-bottom:8px;">
+          <div style="display:grid; grid-template-columns: 1fr 1fr; gap:8px;">
             <input type="text" id="chk-ship-city" placeholder="City / District *" required style="padding:8px 10px; border:1px solid #cbd5e1; border-radius:6px; font-size:12.5px;">
             <input type="text" id="chk-ship-pincode" placeholder="Pincode (6-digit) *" maxlength="6" required oninput="onCheckoutPincodeOrZoneChange(true)" style="padding:8px 10px; border:1px solid #cbd5e1; border-radius:6px; font-size:12.5px;">
           </div>
-          <select id="chk-ship-zone" onchange="onCheckoutPincodeOrZoneChange(false)" style="width:100%; padding:8px 10px; border:1px solid #cbd5e1; border-radius:6px; font-size:12.5px; background:#f8fafc; color:#0f172a;">
-            <option value="rest">Shipping Zone: Rest of India (Auto-updates via Pincode)</option>
-            <option value="local">Local / Intra-City (Bodinayakanur / Theni)</option>
-            <option value="state">Within State (Tamil Nadu &amp; Puducherry)</option>
-            <option value="metro">Metro to Metro (Delhi, Mumbai, Bengaluru, Hyd, Kol, Pune, Ahd)</option>
-            <option value="remote">Remote / Special Zones (NE India, J&amp;K, Islands)</option>
-          </select>
         </div>
 
         <!-- Sample Shipping Reassurance & Verification -->
@@ -2205,7 +2198,7 @@
 
   <script src="assets/js/qrcode.min.js?v=8.8"></script>
   <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
-  <script src="app.js?v=9.7"></script>
+  <script src="app.js?v=9.8"></script>
 </body>
 
 </html>

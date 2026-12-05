@@ -3027,10 +3027,10 @@ document.addEventListener('DOMContentLoaded', () => {
     
     if (samples.length > 0) {
       const samplePodsCost = samples.reduce((acc, i) => acc + (i.totalPrice || i.priceAvg || 0), 0);
-      const zoneSelect = document.getElementById('chk-ship-zone');
-      const activeZone = (zoneSelect && zoneSelect.value) ? zoneSelect.value : 'rest';
+      const pinEl = document.getElementById('chk-ship-pincode');
+      const activePincode = (pinEl && pinEl.value) ? pinEl.value.trim() : '';
       const courierInfo = (typeof window.calculateCourierCharge === 'function')
-        ? window.calculateCourierCharge(sampleGrams, activeZone)
+        ? window.calculateCourierCharge(sampleGrams, activePincode)
         : { charge: 95, zone: 'rest', zoneLabel: 'Rest of India', slabLabel: 'Up to 100g', totalGrams: sampleGrams };
       const flightCourierCost = courierInfo.charge;
       const totalSamplePayable = samplePodsCost + flightCourierCost;
@@ -4400,15 +4400,7 @@ window.calculateCourierCharge = function(totalGrams, zoneOrPincode = 'rest') {
   };
 };
 
-window.onCheckoutPincodeOrZoneChange = function(fromPincode = false) {
-  const pinEl = document.getElementById('chk-ship-pincode');
-  const zoneEl = document.getElementById('chk-ship-zone');
-  if (fromPincode && pinEl && zoneEl) {
-    const pin = pinEl.value.replace(/\D/g, '');
-    if (pin.length >= 3) {
-      zoneEl.value = window.detectShippingZoneFromPincode(pin);
-    }
-  }
+window.onCheckoutPincodeOrZoneChange = function() {
   if (typeof window.updateQuote === 'function') {
     window.updateQuote();
   }
@@ -4892,9 +4884,9 @@ function updateSampleModalCalculations() {
 
   const weightKg = weightGrams / 1000;
   const podCost = Math.round(weightKg * ratePerKg);
-  const zoneSelect = document.getElementById('chk-ship-zone');
-  const activeZone = (zoneSelect && zoneSelect.value) ? zoneSelect.value : 'rest';
-  const courierInfo = window.calculateCourierCharge(weightGrams, activeZone);
+  const pinEl = document.getElementById('chk-ship-pincode');
+  const activePincode = (pinEl && pinEl.value) ? pinEl.value.trim() : '';
+  const courierInfo = window.calculateCourierCharge(weightGrams, activePincode);
   const flightCharge = courierInfo.charge;
   const totalPayable = podCost + flightCharge;
 
