@@ -7135,3 +7135,314 @@ img[width][height] {
     gap: 8px !important;
   }
 }
+
+
+/* ==========================================================================
+   LIVE SPICES BOARD MARKET & YOUTUBE E-AUCTION SECTION
+   ========================================================================== */
+.live-market-section {
+  background: #ffffff;
+  padding: 72px 0;
+  border-top: 1px solid #eef2f6;
+}
+
+.market-live-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.15fr;
+  gap: 28px;
+  margin-top: 34px;
+  align-items: stretch;
+}
+
+.sb-auction-card,
+.yt-live-card {
+  background: #faf9f6;
+  border: 1.5px solid rgba(197, 160, 89, 0.35);
+  border-radius: 18px;
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  box-shadow: 0 8px 26px rgba(15, 44, 25, 0.05);
+}
+
+.sb-card-header,
+.yt-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+.sb-live-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: #eaf5ec;
+  color: #14532d;
+  border: 1px solid #bbf7d0;
+  padding: 5px 12px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.sb-pulse-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #16a34a;
+  box-shadow: 0 0 0 3px rgba(22, 163, 74, 0.25);
+}
+
+.sb-date-tag {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--green-900);
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  padding: 4px 10px;
+  border-radius: 8px;
+}
+
+.sb-auctioneer-box {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  padding: 12px 14px;
+  margin-bottom: 16px;
+}
+
+.sb-auctioneer-box .sb-label {
+  display: block;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--muted);
+  margin-bottom: 4px;
+}
+
+.sb-auctioneer-box strong {
+  font-size: 14px;
+  color: var(--green-900);
+  line-height: 1.35;
+}
+
+.sb-kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+.sb-kpi-item {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  padding: 14px 10px;
+  text-align: center;
+}
+
+.sb-kpi-highlight {
+  background: linear-gradient(135deg, #0f2c19 0%, #1b4d2e 100%);
+  border-color: #0f2c19;
+  color: #ffffff;
+}
+
+.sb-kpi-lbl {
+  display: block;
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--muted);
+  margin-bottom: 6px;
+}
+
+.sb-kpi-highlight .sb-kpi-lbl,
+.sb-kpi-highlight .sb-kpi-unit {
+  color: rgba(255, 255, 255, 0.82);
+}
+
+.sb-kpi-val {
+  display: block;
+  font-size: 21px;
+  font-weight: 800;
+  color: var(--green-900);
+  line-height: 1.15;
+}
+
+.sb-kpi-highlight .sb-kpi-val {
+  color: #f4d06f;
+}
+
+.sb-kpi-unit {
+  display: block;
+  font-size: 11px;
+  color: var(--muted);
+  margin-top: 3px;
+}
+
+.sb-meta-row {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  background: #ffffff;
+  border: 1px dashed rgba(197, 160, 89, 0.5);
+  border-radius: 10px;
+  padding: 10px 14px;
+  font-size: 12.5px;
+  color: var(--muted);
+  margin-bottom: 16px;
+}
+
+.sb-meta-row strong {
+  color: var(--green-900);
+  margin-left: 4px;
+}
+
+.sb-card-footer {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.sb-card-footer .btn {
+  flex: 1;
+  min-width: 160px;
+  text-align: center;
+  justify-content: center;
+  padding: 11px 14px;
+  font-size: 13.5px;
+}
+
+.sb-sync-note {
+  margin-top: 10px;
+  font-size: 11.5px;
+  color: var(--muted);
+  text-align: right;
+}
+
+/* YouTube E-Auction Player */
+.yt-channel-info {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  font-size: 13.5px;
+  color: var(--green-900);
+}
+
+.yt-live-badge {
+  background: #dc2626;
+  color: #ffffff;
+  font-size: 11px;
+  font-weight: 800;
+  padding: 3px 9px;
+  border-radius: 14px;
+  letter-spacing: 0.04em;
+}
+
+.yt-mode-tabs {
+  display: inline-flex;
+  background: #ece7dc;
+  border-radius: 8px;
+  padding: 3px;
+  gap: 3px;
+}
+
+.yt-tab-btn {
+  border: none;
+  background: transparent;
+  padding: 6px 12px;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--green-900);
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.yt-tab-btn.active {
+  background: var(--green-900);
+  color: #ffffff;
+}
+
+.yt-embed-wrap {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border-radius: 12px;
+  overflow: hidden;
+  background: #0f172a;
+  border: 1px solid #cbd5e1;
+}
+
+.yt-embed-wrap iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+.yt-latest-bar {
+  margin-top: 12px;
+}
+
+.yt-latest-title {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--green-900);
+  margin-bottom: 8px;
+}
+
+.yt-video-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.yt-pill-btn {
+  background: #ffffff;
+  border: 1px solid #cbd5e1;
+  color: var(--green-900);
+  font-size: 11.5px;
+  font-weight: 600;
+  padding: 5px 10px;
+  border-radius: 16px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.yt-pill-btn:hover,
+.yt-pill-btn.active {
+  background: var(--green-900);
+  color: #ffffff;
+  border-color: var(--green-900);
+}
+
+.yt-card-footer {
+  margin-top: 14px;
+}
+
+.yt-channel-btn {
+  width: 100%;
+  justify-content: center;
+  text-align: center;
+  font-size: 13.5px;
+  padding: 10px 14px;
+}
+
+@media (max-width: 960px) {
+  .market-live-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 520px) {
+  .sb-kpi-grid {
+    grid-template-columns: 1fr;
+  }
+}

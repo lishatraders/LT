@@ -393,7 +393,23 @@ document.addEventListener('DOMContentLoaded', () => {
       'trust_badge_1': 'Spices Board Licensed Sourcing',
       'trust_badge_2': '100% Bodinayakanur & Idukki Auctions',
       'trust_badge_3': 'Lab Moisture ≤ 10.5% • High Cineole',
-      'trust_badge_4': '24h Express Air Dispatch'
+      'trust_badge_4': '24h Express Air Dispatch',
+      'market_eyebrow': 'Official Spices Board Sync',
+      'market_title': 'Live Cardamom Auction Market & E-Auction Stream',
+      'market_desc': 'Real-time small cardamom auction benchmarks synced directly from Spices Board of India alongside the official Puttady E-Auction YouTube live stream.',
+      'market_badge_live': 'Spices Board Live Market',
+      'market_auctioneer_lbl': 'Auction Centre / Auctioneer',
+      'market_min_lbl': 'Min Price',
+      'market_avg_lbl': 'Avg Auction Price',
+      'market_max_lbl': 'Max Price',
+      'market_lots_lbl': 'Total Lots:',
+      'market_arrived_lbl': 'Arrived:',
+      'market_sold_lbl': 'Sold:',
+      'market_btn_verify': 'Verify on Spices Board ↗',
+      'market_btn_calc': 'Calculate Wholesale Quote ↓',
+      'yt_tab_live': 'Live Stream',
+      'yt_tab_latest': 'Latest Replay',
+      'yt_btn_channel': 'Open @sbeauctionputtady on YouTube ↗'
     },
     'hi': {
       'stat_years': 'वर्षों की विरासत',
@@ -754,7 +770,23 @@ document.addEventListener('DOMContentLoaded', () => {
       'trust_badge_1': 'स्पाइसेस बोर्ड लाइसेंस प्राप्त सोर्सिंग',
       'trust_badge_2': '100% बोदिनायक्कनूर एवं इडुक्की नीलामी',
       'trust_badge_3': 'लैब नमी ≤ 10.5% • उच्च सिनेओल',
-      'trust_badge_4': '24 घंटे में एक्सप्रेस एयर डिस्पैच'
+      'trust_badge_4': '24 घंटे में एक्सप्रेस एयर डिस्पैच',
+      'market_eyebrow': 'आधिकारिक स्पाइसेस बोर्ड सिंक',
+      'market_title': 'लाइव इलायची नीलामी बाजार और ई-नीलामी स्ट्रीम',
+      'market_desc': 'आधिकारिक पुट्टडी ई-नीलामी यूट्यूब लाइव स्ट्रीम के साथ स्पाइसेस बोर्ड ऑफ इंडिया से सीधे सिंक किए गए रियल-टाइम छोटी इलायची नीलामी भाव।',
+      'market_badge_live': 'स्पाइसेस बोर्ड लाइव मार्केट',
+      'market_auctioneer_lbl': 'नीलामी केंद्र / नीलामीकर्ता',
+      'market_min_lbl': 'न्यूनतम मूल्य',
+      'market_avg_lbl': 'औसत नीलामी मूल्य',
+      'market_max_lbl': 'अधिकतम मूल्य',
+      'market_lots_lbl': 'कुल लॉट:',
+      'market_arrived_lbl': 'आवक:',
+      'market_sold_lbl': 'बिक्री:',
+      'market_btn_verify': 'स्पाइसेस बोर्ड पर सत्यापित करें ↗',
+      'market_btn_calc': 'थोक कोटेशन की गणना करें ↓',
+      'yt_tab_live': 'लाइव स्ट्रीम',
+      'yt_tab_latest': 'नवीनतम रीप्ले',
+      'yt_btn_channel': 'YouTube पर @sbeauctionputtady खोलें ↗'
     },
     'ta': {
       'stat_years': 'ஆண்டுகளின் பாரம்பரியம்',
@@ -1115,7 +1147,23 @@ document.addEventListener('DOMContentLoaded', () => {
       'trust_badge_1': 'ஸ்பைசஸ் போர்டு உரிமம் பெற்ற கொள்முதல்',
       'trust_badge_2': '100% போடிநாயக்கனூர் & இடுக்கி ஏலங்கள்',
       'trust_badge_3': 'ஆய்வக ஈரப்பதம் ≤ 10.5% • உயர் சினியோல்',
-      'trust_badge_4': '24 மணி நேர விரைவு விமான ஏற்றுமதி'
+      'trust_badge_4': '24 மணி நேர விரைவு விமான ஏற்றுமதி',
+      'market_eyebrow': 'அதிகாரப்பூர்வ ஸ்பைசஸ் போர்டு இணைப்பு',
+      'market_title': 'நேரலை ஏலக்காய் ஏல சந்தை & இ-ஏல ஒளிபரப்பு',
+      'market_desc': 'இந்திய ஸ்பைசஸ் போர்டின் நேரடி சிறிய ஏலக்காய் ஏல விலைகள் மற்றும் புட்டடி இ-ஏல YouTube நேரலை ஒளிபரப்பு.',
+      'market_badge_live': 'ஸ்பைசஸ் போர்டு நேரலை சந்தை',
+      'market_auctioneer_lbl': 'ஏல மையம் / ஏலதாரர்',
+      'market_min_lbl': 'குறைந்தபட்ச விலை',
+      'market_avg_lbl': 'சராசரி ஏல விலை',
+      'market_max_lbl': 'அதிகபட்ச விலை',
+      'market_lots_lbl': 'மொத்த லாட்கள்:',
+      'market_arrived_lbl': 'வரத்து:',
+      'market_sold_lbl': 'விற்பனை:',
+      'market_btn_verify': 'ஸ்பைசஸ் போர்டில் சரிபார்க்கவும் ↗',
+      'market_btn_calc': 'மொத்த விலை கணக்கிடு ↓',
+      'yt_tab_live': 'நேரலை ஒளிபரப்பு',
+      'yt_tab_latest': 'சமீபத்திய வீடியோ',
+      'yt_btn_channel': 'YouTube-ல் @sbeauctionputtady திறக்கவும் ↗'
     }
   };
 
@@ -2474,6 +2522,22 @@ document.addEventListener('DOMContentLoaded', () => {
         console.error('  Apps Script:', primaryErr.message);
         console.error('  Gviz:', fallbackErr.message);
 
+        // Fallback to synced Spices Board auction prices if Google Sheet is unavailable
+        if (!livePrices && window.spicesBoardDerivedPrices && Object.keys(window.spicesBoardDerivedPrices).length > 0) {
+          livePrices = window.spicesBoardDerivedPrices;
+          window.livePrices = livePrices;
+          apiFetchFailed = false;
+          if (window.spicesBoardMeta && window.spicesBoardMeta.date) {
+            pricesLastUpdated = window.spicesBoardMeta.date + ' (Spices Board)';
+          }
+          refreshEstimateItemPrices();
+          showStatusBadge(true);
+          showLastUpdated();
+          updateQuote();
+          console.log('[Pricing] Using live Spices Board synced rates as active market benchmark');
+          return;
+        }
+
         // Only mark as failed if we have NO previous prices at all
         if (!livePrices) {
           apiFetchFailed = true;
@@ -3353,6 +3417,109 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   // Live price polling from Google Sheets ONLY on pages with Quote Calculator (index.html)
+  /* ----------------------------------------------------------
+     SPICES BOARD & YOUTUBE LIVE E-AUCTION AUTO-SYNC
+  ---------------------------------------------------------- */
+  const YT_CHANNEL_ID = 'UCwYYic9IzgOVRb_lfMo1-7g';
+  window.spicesBoardVideos = [];
+  window.spicesBoardMeta = null;
+  window.spicesBoardDerivedPrices = null;
+
+  window.switchAuctionStreamMode = (mode, customVideoId = null, customTitle = null) => {
+    const iframe = document.getElementById('yt-auction-iframe');
+    const tabLive = document.getElementById('yt-tab-live');
+    const tabLatest = document.getElementById('yt-tab-latest');
+    const titleEl = document.getElementById('yt-current-video-title');
+    if (!iframe) return;
+
+    if (mode === 'live') {
+      iframe.src = `https://www.youtube.com/embed/live_stream?channel=${YT_CHANNEL_ID}&rel=0`;
+      if (tabLive) tabLive.classList.add('active');
+      if (tabLatest) tabLatest.classList.remove('active');
+      if (titleEl) titleEl.innerText = 'Official Spices Board E-Auction Live Broadcast (Channel: ' + YT_CHANNEL_ID + ')';
+      document.querySelectorAll('.yt-pill-btn').forEach(b => b.classList.remove('active'));
+    } else {
+      const vids = window.spicesBoardVideos || [];
+      const targetVid = customVideoId || (vids[0] && vids[0].videoId);
+      const targetTitle = customTitle || (vids[0] && vids[0].title) || 'Latest Spices Board E-Auction Recording';
+      if (targetVid) {
+        iframe.src = `https://www.youtube.com/embed/${targetVid}?rel=0`;
+      }
+      if (tabLive) tabLive.classList.remove('active');
+      if (tabLatest) tabLatest.classList.add('active');
+      if (titleEl) titleEl.innerText = targetTitle;
+      document.querySelectorAll('.yt-pill-btn').forEach(b => {
+        b.classList.toggle('active', b.getAttribute('data-vid') === targetVid);
+      });
+    }
+  };
+
+  const fetchSpicesBoardMarket = async () => {
+    try {
+      const res = await fetch('data/market-live.json?t=' + Date.now(), { cache: 'no-store' });
+      if (!res.ok) return;
+      const data = await res.json();
+      if (!data) return;
+
+      const sb = data.spicesBoard || {};
+      window.spicesBoardMeta = sb;
+      if (data.derivedGrades && Object.keys(data.derivedGrades).length > 0) {
+        window.spicesBoardDerivedPrices = data.derivedGrades;
+        // If Google Sheet hasn't loaded yet, populate livePrices immediately with Spices Board rates
+        if (!livePrices || apiFetchFailed) {
+          livePrices = data.derivedGrades;
+          window.livePrices = livePrices;
+          apiFetchFailed = false;
+          if (sb.date) pricesLastUpdated = sb.date + ' (Spices Board)';
+          refreshEstimateItemPrices();
+          showStatusBadge(true);
+          showLastUpdated();
+          updateQuote();
+        }
+      }
+
+      const setTxt = (id, val) => {
+        const el = document.getElementById(id);
+        if (el && val !== undefined && val !== null && val !== '') el.innerText = val;
+      };
+
+      setTxt('sb-auction-date', sb.date || 'Today');
+      setTxt('sb-auctioneer', sb.auctioneer || 'Spices Board India E-Auction');
+      if (sb.minPrice) setTxt('sb-min-price', '₹' + Number(sb.minPrice).toLocaleString('en-IN'));
+      if (sb.avgPrice) setTxt('sb-avg-price', '₹' + Number(sb.avgPrice).toLocaleString('en-IN'));
+      if (sb.maxPrice) setTxt('sb-max-price', '₹' + Number(sb.maxPrice).toLocaleString('en-IN'));
+      if (sb.lots) setTxt('sb-lots', Number(sb.lots).toLocaleString('en-IN'));
+      if (sb.qtyArrivedKg) setTxt('sb-arrived', Number(sb.qtyArrivedKg).toLocaleString('en-IN') + ' kg');
+      if (sb.qtySoldKg) setTxt('sb-sold', Number(sb.qtySoldKg).toLocaleString('en-IN') + ' kg');
+      if (data.syncedAtIST) setTxt('sb-sync-time', 'Auto-synced: ' + data.syncedAtIST + ' • Source: indianspices.com');
+
+      const yt = data.youtube || {};
+      if (Array.isArray(yt.latestVideos) && yt.latestVideos.length > 0) {
+        window.spicesBoardVideos = yt.latestVideos;
+        const pillsEl = document.getElementById('yt-video-pills');
+        if (pillsEl) {
+          pillsEl.innerHTML = '';
+          yt.latestVideos.slice(0, 4).forEach((v, idx) => {
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = 'yt-pill-btn';
+            btn.setAttribute('data-vid', v.videoId);
+            const shortTitle = v.title.replace(/SPICES BOARD LIVE E-AUCTION\s*/i, '').trim() || ('Session ' + (idx + 1));
+            btn.innerText = '▶ ' + shortTitle;
+            btn.addEventListener('click', () => window.switchAuctionStreamMode('latest', v.videoId, v.title));
+            pillsEl.appendChild(btn);
+          });
+        }
+      }
+    } catch (err) {
+      console.warn('[SpicesBoard] Market sync skipped:', err.message);
+    }
+  };
+
+  if (document.getElementById('live-market') || document.getElementById('calculator')) {
+    fetchSpicesBoardMarket();
+  }
+
   if (document.getElementById('calculator')) {
     updateQuote();
     fetchGoogleSheetPrices(); // Immediate fetch on page load
